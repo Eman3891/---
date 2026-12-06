@@ -1,0 +1,8 @@
+{
+  "name": " مُعين - حقيبة المعلم الذكية - محدث",
+  "description": ".منصة لإعداد مستندات المعلم بسهولة وسرعة مع امكانية معاينتها وتعديلها وتصديرها بعدة صيغ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

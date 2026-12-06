@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cairo", "Tajawal", sans-serif;
+  --font-sans: "Tajawal", "Cairo", sans-serif;
+  --color-navy: #173b56;
+  --color-navy-deep: #00253d;
+  --color-teal-brand: #269b91;
+  --color-teal-deep: #006a63;
+  --color-gold-soft: #f4bb60;
+  --color-surface-canvas: #f7f9fb;
+}
+
+@layer base {
+  html {
+    font-family: "Tajawal", sans-serif;
+    direction: rtl;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Cairo", "Tajawal", sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-quran {
+    font-family: "Amiri Quran", "Amiri", "Traditional Arabic", serif;
+    line-height: 2;
+  }
+
+  .font-ruqaa {
+    font-family: "Aref Ruqaa", "Amiri", serif;
+    line-height: 1.95;
+  }
+}
+
+.scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth Live-Synchronized Range Slider */
+.mueen-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  outline: none;
+  touch-action: none;
+  --slider-pct: 50%;
+  background: linear-gradient(
+    to left,
+    #269b91 0%,
+    #269b91 var(--slider-pct),
+    #dbe4ec var(--slider-pct),
+    #dbe4ec 100%
+  );
+  transition: filter 150ms ease;
+}
+
+.mueen-range-slider[dir="ltr"] {
+  background: linear-gradient(
+    to right,
+    #269b91 0%,
+    #269b91 var(--slider-pct),
+    #dbe4ec var(--slider-pct),
+    #dbe4ec 100%
+  );
+}
+
+.mueen-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid #269b91;
+  box-shadow: 0 2px 6px rgba(23, 59, 86, 0.22);
+  cursor: pointer;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.mueen-range-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+  border-color: #006a63;
+  box-shadow: 0 3px 10px rgba(38, 155, 145, 0.32);
+}
+
+.mueen-range-slider:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+  border-color: #173b56;
+  box-shadow: 0 0 0 5px rgba(38, 155, 145, 0.18);
+}
+
+.mueen-range-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(38, 155, 145, 0.28);
+}
+
+.mueen-range-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid #269b91;
+  box-shadow: 0 2px 6px rgba(23, 59, 86, 0.22);
+  cursor: pointer;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.mueen-range-slider:hover::-moz-range-thumb {
+  transform: scale(1.1);
+  border-color: #006a63;
+}
+
+.mueen-range-slider:active::-moz-range-thumb {
+  transform: scale(1.18);
+  border-color: #173b56;
+  box-shadow: 0 0 0 5px rgba(38, 155, 145, 0.18);
+}
+
+/* Official Exam Paper Styling */
+.exam-paper-sheet {
+  font-family: var(--exam-font-body, "Noto Naskh Arabic", "Amiri", serif);
+  color: #000000;
+  background-color: #ffffff;
+}
+
+.exam-paper-sheet.exam-paper-monochrome img {
+  filter: grayscale(100%) contrast(1.08);
+}
+
+.exam-paper-sheet h1,
+.exam-paper-sheet h2,
+.exam-paper-sheet .exam-heading {
+  font-family: var(--exam-font-heading, "Noto Naskh Arabic", "Amiri", serif);
+}
+
+.exam-paper-sheet[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+  font-family: var(--exam-font-ltr-body, "Georgia", "Times New Roman", "Noto Naskh Arabic", serif);
+}
+
+.exam-paper-sheet[dir="ltr"] h1,
+.exam-paper-sheet[dir="ltr"] h2,
+.exam-paper-sheet[dir="ltr"] .exam-heading {
+  font-family: var(--exam-font-ltr-heading, "Georgia", "Times New Roman", "Noto Naskh Arabic", serif);
+}
+
+/* Print Stylesheet: Isolates the A4 Exam Sheet & Optional Answer Key */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 11mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-preview-tray {
+    background: transparent !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+
+  .print-scale-outer {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    position: static !important;
+  }
+
+  .exam-paper-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    transform: none !important;
+  }
+
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .exam-question-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
